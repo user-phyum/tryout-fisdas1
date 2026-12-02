@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Fisika Dasar I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang, akademis, seperti lembar soal ujian yang dicetak rapi
+   IDEA: lembar soal fisika bergaya pelat ilmiah — gambar garis tipis dengan dua tinta
+   PICTURE: soal itu sendiri, dengan diagram SVG yang digambar ulang
+   COLOUR and TYPE: putih, tinta #10131a, carmine #c1121f, prussian #0b4f8a; Literata
+   LAYOUT: satu kolom soal, navigasi nomor di atas, kartu soal berurutan */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5b6170,#9aa1b2);--line:light-dark(#dfe2e8,#2a2f3a);--card:light-dark(#ffffff,#151922);--red:light-dark(#c1121f,#ff6b74);--blu:light-dark(#0b4f8a,#7cb8f0);--sel:light-dark(#e8f0f9,#14304d);--water:light-dark(#cfe6fa,#1d4a72);--fig:light-dark(#10131a,#dfe3ec)}
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+header.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 85% 20%,#1f6fd1 0%,#0d4fa3 40%,#08306b 100%);padding:clamp(30px,5vw,58px) 0 clamp(34px,5vw,56px)}
+.hero .wrap{position:relative;z-index:1}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:5px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.08);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.06;margin:0 0 10px;font-weight:700;text-wrap:balance;max-width:16ch}
+.hero p{margin:0;color:#d6e6fb;font-size:15.5px;max-width:58ch}
+.hero .info{color:#fff;background:rgba(4,24,58,.35);border-left-color:#7cc4ff;max-width:640px}
+.idwrap{border-bottom:2px solid var(--ink);padding-bottom:18px}
+@media(max-width:860px){.hero .bg .atom{opacity:.2}.hero .bg .fx{display:none}}
+.info{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--blu);background:light-dark(#f4f7fb,#131a24);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.prog{font-size:15px;color:var(--mut)}.prog b{color:var(--ink)}
+.meter{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--blu);transition:width .3s}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.nav a{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.nav a.done{background:var(--blu);border-color:var(--blu);color:#fff}
+button.reset{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button.reset:focus-visible,.opt:focus-visible,.nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+h2.part{font-size:22px;margin:40px 0 4px;color:var(--red);font-weight:600}
+.partnote{color:var(--mut);font-size:15px;margin:0 0 8px}
+.stim{margin:26px 0 0;padding:16px 18px;border:1px dashed var(--mut);border-radius:8px}
+.stim h3{font-size:14px;margin:0 0 6px;color:var(--mut);font-weight:600}
+.q{padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.qh{display:flex;gap:12px}.num{flex:none;font-weight:700;color:var(--blu);font-size:18px;width:30px}
+.qt p{margin:0 0 8px}
+.fig{margin:12px 0 14px;display:flex;justify-content:center}
+.fig svg{width:100%;max-width:440px;height:auto;color:var(--fig)}
+.fig svg text{fill:currentColor;font-family:Literata,Georgia,serif}
+.opts{display:grid;gap:8px;margin-top:10px;padding-left:42px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:46px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{border-color:var(--blu)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;font-size:14px;font-weight:600}
+.opt.on{background:var(--sel);border-color:var(--blu)}.opt.on .l{background:var(--blu);border-color:var(--blu);color:#fff}
+.opt svg{width:46px;height:30px;color:var(--fig)}
+table.t{border-collapse:collapse;font-size:15px;margin:8px 0}table.t td,table.t th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+ol.st{margin:6px 0 0;padding-left:28px}ol.st li{margin:3px 0}
+.ident{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0 0}
+.ident label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.ident input{font:inherit;font-size:16px;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.ident input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.dl{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--blu);background:var(--blu);color:#fff;border-radius:6px;cursor:pointer}
+button.dl:focus-visible{outline:2px solid var(--red);outline-offset:2px}button.dl[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:14px;color:var(--mut);min-height:0;margin-top:4px}.msg:empty{display:none}
+footer{padding:36px 0 60px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:600px){.opts{padding-left:0}.qh{gap:8px}.num{width:26px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="bg" viewBox="0 0 1200 360" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><radialGradient id="nuc" cx=".4" cy=".35"><stop offset="0" stop-color="#fff6c2"/><stop offset="1" stop-color="#ffb020"/></radialGradient></defs>
+<g stroke="#fff" stroke-opacity=".07">
+<line x1="0" y1="0" x2="0" y2="360"/><line x1="40" y1="0" x2="40" y2="360"/><line x1="80" y1="0" x2="80" y2="360"/><line x1="120" y1="0" x2="120" y2="360"/><line x1="160" y1="0" x2="160" y2="360"/><line x1="200" y1="0" x2="200" y2="360"/><line x1="240" y1="0" x2="240" y2="360"/><line x1="280" y1="0" x2="280" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/><line x1="360" y1="0" x2="360" y2="360"/><line x1="400" y1="0" x2="400" y2="360"/><line x1="440" y1="0" x2="440" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/><line x1="520" y1="0" x2="520" y2="360"/><line x1="560" y1="0" x2="560" y2="360"/><line x1="600" y1="0" x2="600" y2="360"/><line x1="640" y1="0" x2="640" y2="360"/><line x1="680" y1="0" x2="680" y2="360"/><line x1="720" y1="0" x2="720" y2="360"/><line x1="760" y1="0" x2="760" y2="360"/><line x1="800" y1="0" x2="800" y2="360"/><line x1="840" y1="0" x2="840" y2="360"/><line x1="880" y1="0" x2="880" y2="360"/><line x1="920" y1="0" x2="920" y2="360"/><line x1="960" y1="0" x2="960" y2="360"/><line x1="1000" y1="0" x2="1000" y2="360"/><line x1="1040" y1="0" x2="1040" y2="360"/><line x1="1080" y1="0" x2="1080" y2="360"/><line x1="1120" y1="0" x2="1120" y2="360"/><line x1="1160" y1="0" x2="1160" y2="360"/><line x1="1200" y1="0" x2="1200" y2="360"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="40" x2="1200" y2="40"/><line x1="0" y1="80" x2="1200" y2="80"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="160" x2="1200" y2="160"/><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="280" x2="1200" y2="280"/><line x1="0" y1="320" x2="1200" y2="320"/><line x1="0" y1="360" x2="1200" y2="360"/></g>
+<path d="M0 300 C 75 250, 150 250, 225 300 S 375 350, 450 300 S 600 250, 675 300 S 825 350, 900 300 S 1050 250, 1125 300 S 1275 350, 1350 300" fill="none" stroke="#7cc4ff" stroke-opacity=".45" stroke-width="2.5"/>
+<path d="M0 320 C 100 290, 200 290, 300 320 S 500 350, 600 320 S 800 290, 900 320 S 1100 350, 1200 320" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>
+<g class="atom" transform="translate(1050 160) scale(.82)" fill="none" stroke="#bfe0ff" stroke-width="2.2" stroke-opacity=".75">
+<ellipse rx="140" ry="46"/><ellipse rx="140" ry="46" transform="rotate(60)"/><ellipse rx="140" ry="46" transform="rotate(-60)"/>
+<circle r="22" fill="url(#nuc)" stroke="none"/>
+<circle cx="140" cy="0" r="7" fill="#7cc4ff" stroke="none"/><circle cx="-70" cy="-121" r="7" fill="#7cc4ff" stroke="none"/><circle cx="-70" cy="121" r="7" fill="#ff8fa3" stroke="none"/>
+</g>
+<g class="fx" fill="#fff" fill-opacity=".18" font-family="Literata,Georgia,serif" font-style="italic">
+<text x="1110" y="42" font-size="22">F = ρgV</text>
+<text x="905" y="40" font-size="22">p = mv</text>
+<text x="1090" y="338" font-size="22">τ = Iα</text>
+<text x="905" y="300" font-size="22">L = Iω</text>
+</g>
+</svg>
+<div class="wrap">
+<div class="tag"><svg width="16" height="16" viewBox="-12 -12 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.6"><ellipse rx="10" ry="4"/><ellipse rx="10" ry="4" transform="rotate(60)"/><ellipse rx="10" ry="4" transform="rotate(-60)"/><circle r="1.8" fill="#fff"/></svg>Fisika Dasar I · Latihan Mandiri</div>
+<h1>Latihan Soal Fisika Dasar I</h1>
+<p>Momentum &amp; impuls · Benda tegar &amp; kesetimbangan · Fluida statis &amp; dinamis · Momentum sudut</p>
+<div class="info">30 soal pilihan ganda. Pilih satu jawaban yang paling tepat untuk setiap soal. Gunakan <i>g</i> = 10 m/s² dan massa jenis air 1 kg/L = 1 g/cc = 1.000 kg/m³.</div>
+</div>
+</header>
+<div class="wrap idwrap">
+<div class="ident"><label for="nm">Nama<input id="nm" type="text" autocomplete="off"></label><label for="nim">NIM / Kelas<input id="nim" type="text" autocomplete="off"></label></div>
+</div>
+<div class="bar"><div class="wrap">
+<div class="row"><div class="prog"><b id="cnt">0</b> dari 30 soal terjawab</div><div class="btns"><button class="dl" id="dl" type="button" hidden>Unduh jawaban (.docx)</button><button class="reset" id="reset" type="button">Hapus semua jawaban</button></div></div>
+<div class="msg" id="msg" role="status"></div>
+<div class="meter"><i id="mt"></i></div>
+<nav class="nav" id="nav" aria-label="Nomor soal"></nav>
+</div></div>
+<main class="wrap" id="main"></main>
+<div class="wrap"><footer>Selamat berlatih.</footer></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const S='stroke="currentColor"';
+const arr=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+const R='#c1121f',B='#0b4f8a',W='#bfdcf5';
+
+const F={
+q3:`<svg viewBox="0 0 240 130"><defs>${arr('a3',R)}</defs>
+<line x1="20" y1="105" x2="220" y2="105" ${S} stroke-width="2"/><rect x="20" y="105" width="200" height="10" fill="currentColor" opacity=".12"/>
+<line x1="120" y1="10" x2="120" y2="105" ${S} stroke-dasharray="4 4" opacity=".6"/>
+<line x1="195" y1="30" x2="120" y2="105" ${S} stroke-dasharray="3 3" opacity=".5"/><line x1="45" y1="30" x2="120" y2="105" ${S} stroke-dasharray="3 3" opacity=".5"/>
+<circle cx="195" cy="28" r="9" fill="#b9b4a5" ${S}/><circle cx="58" cy="44" r="9" fill="#b9b4a5" ${S}/>
+<line x1="180" y1="45" x2="140" y2="85" stroke="${R}" stroke-width="2.5" marker-end="url(#a3)"/>
+<line x1="98" y1="83" x2="62" y2="47" stroke="${R}" stroke-width="2.5" marker-end="url(#a3)"/>
+<path d="M120 80 A25 25 0 0 1 138 87" fill="none" ${S}/><path d="M120 80 A25 25 0 0 0 102 87" fill="none" ${S}/>
+</svg>`,
+q5:`<svg viewBox="0 0 300 140"><defs>${arr('a5','currentColor')}</defs>
+<rect x="60" y="10" width="200" height="120" fill="none" ${S}/>
+<rect x="245" y="10" width="40" height="120" fill="currentColor" opacity=".12"/><line x1="245" y1="10" x2="245" y2="130" ${S} stroke-width="2"/>
+<text x="265" y="70" font-size="12" text-anchor="middle" transform="rotate(90 265 70)" font-weight="700">FINISH</text>
+<rect x="62" y="28" width="24" height="26" fill="${B}"/><text x="74" y="46" font-size="12" fill="#fff" text-anchor="middle" style="fill:#fff">m</text>
+<rect x="62" y="82" width="30" height="32" fill="${B}"/><text x="77" y="103" font-size="12" text-anchor="middle" style="fill:#fff">9m</text>
+<line x1="12" y1="41" x2="60" y2="41" ${S} stroke-width="2" marker-end="url(#a5)"/><text x="18" y="34" font-size="13" font-style="italic">F</text>
+<line x1="12" y1="98" x2="60" y2="98" ${S} stroke-width="2" marker-end="url(#a5)"/><text x="18" y="91" font-size="13" font-style="italic">F</text>
+<text x="100" y="46" font-size="13">P</text><text x="106" y="103" font-size="13">Q</text>
+</svg>`,
+q6:`<svg viewBox="0 0 300 90"><defs>${arr('a6',R)}</defs>
+<line x1="10" y1="78" x2="290" y2="78" ${S} stroke-width="1.5"/>
+<rect x="40" y="52" width="220" height="10" fill="${B}"/><circle cx="68" cy="70" r="7" fill="${B}"/><circle cx="232" cy="70" r="7" fill="${B}"/>
+<path d="M118 52 C 118 34, 152 30, 158 44 L164 46 C160 52,150 52,140 52Z" fill="#4b4b4b"/><circle cx="152" cy="34" r="5" fill="#6b6b6b"/><circle cx="160" cy="44" r="1.3" fill="#fff"/>
+<path d="M119 50 C100 52, 96 40, 84 44" fill="none" stroke="#4b4b4b" stroke-width="2"/>
+<line x1="176" y1="38" x2="226" y2="38" stroke="${R}" stroke-width="2.5" marker-end="url(#a6)"/>
+</svg>`,
+q8:`<svg viewBox="0 0 300 190"><line x1="30" y1="178" x2="290" y2="178" ${S} stroke-width="2"/>
+<circle cx="200" cy="15" r="3" fill="currentColor"/><text x="208" y="18" font-size="13">O</text>
+<line x1="200" y1="15" x2="200" y2="168" ${S} stroke-dasharray="3 3" opacity=".6"/>
+<line x1="200" y1="15" x2="95" y2="123" ${S} stroke-width="1.5"/><text x="132" y="62" font-size="13">1,5 m</text>
+<path d="M95 123 Q140 172 200 168 Q240 166 270 140" fill="none" ${S} stroke-dasharray="4 4" opacity=".6"/>
+<circle cx="95" cy="123" r="10" fill="${B}" ${S}/><text x="72" y="113" font-size="13" font-style="italic">M</text>
+<line x1="40" y1="123" x2="85" y2="123" ${S} stroke-dasharray="3 3" opacity=".6"/>
+<line x1="50" y1="126" x2="50" y2="175" ${S}/><path d="M46 130 L50 124 L54 130M46 171 L50 177 L54 171" fill="none" ${S}/><text x="57" y="156" font-size="14" font-style="italic">h</text>
+<rect x="211" y="160" width="18" height="18" fill="${B}" ${S}/><text x="214" y="152" font-size="13" font-style="italic">m</text>
+</svg>`,
+q9:`<svg viewBox="0 0 260 150"><defs>${arr('a9',B)}</defs>
+<line x1="10" y1="130" x2="250" y2="130" stroke="#5a9a3a" stroke-width="3"/>
+<circle cx="110" cy="75" r="55" fill="currentColor" fill-opacity=".08" ${S} stroke-width="2"/>
+<line x1="110" y1="20" x2="110" y2="130" ${S} stroke-dasharray="3 3" opacity=".5"/>
+<circle cx="110" cy="20" r="4" style="fill:var(--bg)" ${S} stroke-width="2"/><circle cx="110" cy="75" r="4" style="fill:var(--bg)" ${S} stroke-width="2"/><circle cx="110" cy="130" r="4" style="fill:var(--bg)" ${S} stroke-width="2"/>
+<text x="118" y="16" font-size="14">P</text><text x="118" y="72" font-size="14">Q</text><text x="118" y="146" font-size="14">R</text>
+<line x1="180" y1="75" x2="230" y2="75" stroke="${B}" stroke-width="4" marker-end="url(#a9)"/><text x="196" y="66" font-size="15" font-style="italic">v</text>
+</svg>`,
+q10:`<svg viewBox="0 0 320 140"><defs>${arr('a10','currentColor')}${arr('a10r',R)}</defs>
+<line x1="10" y1="110" x2="310" y2="110" stroke="${B}" stroke-width="1.5"/>
+<rect x="55" y="50" width="220" height="16" fill="#b8865b" stroke="#6b4a2b"/>
+<line x1="165" y1="50" x2="165" y2="66" stroke="#000" stroke-width="3"/><text x="120" y="14" font-size="12" text-anchor="middle">goresan hitam</text><path d="M140 18 Q160 22 163 46" fill="none" ${S} marker-end="url(#a10)"/>
+<line x1="170" y1="38" x2="230" y2="38" stroke="${R}" stroke-width="2" marker-end="url(#a10r)"/><line x1="170" y1="32" x2="170" y2="44" stroke="${R}"/><text x="236" y="42" font-size="12" style="fill:${R}">50 cm</text>
+<circle cx="100" cy="88" r="22" fill="${B}"/><circle cx="230" cy="88" r="22" fill="${B}"/>
+<path d="M92 84 A9 9 0 1 1 100 97" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M222 84 A9 9 0 1 1 230 97" fill="none" stroke="#fff" stroke-width="1.5"/>
+<line x1="12" y1="58" x2="53" y2="58" ${S} stroke-width="2" marker-end="url(#a10)"/><text x="18" y="52" font-size="13" font-style="italic">F</text>
+<line x1="100" y1="122" x2="130" y2="122" ${S} marker-end="url(#a10)"/><line x1="100" y1="117" x2="100" y2="127" ${S}/><text x="106" y="137" font-size="12" font-style="italic">d</text>
+<line x1="230" y1="122" x2="260" y2="122" ${S} marker-end="url(#a10)"/><line x1="230" y1="117" x2="230" y2="127" ${S}/><text x="236" y="137" font-size="12" font-style="italic">d</text>
+</svg>`,
+q11:`<svg viewBox="0 0 260 170"><defs>${arr('a11',B)}</defs>
+<rect x="215" y="10" width="20" height="140" fill="currentColor" opacity=".15"/><line x1="215" y1="10" x2="215" y2="150" ${S} stroke-width="2"/>
+<line x1="10" y1="150" x2="235" y2="150" ${S} stroke-width="2"/>
+<line x1="70" y1="150" x2="215" y2="25" stroke="#8a6a3c" stroke-width="7"/>
+<path d="M100 150 A30 30 0 0 0 93 130" fill="none" ${S}/><text x="102" y="142" font-size="13" font-style="italic">θ</text>
+<line x1="70" y1="150" x2="70" y2="92" stroke="${B}" stroke-width="2.5" marker-end="url(#a11)"/><text x="50" y="100" font-size="13" font-style="italic">N<tspan font-size="9" dy="3">B</tspan></text>
+<line x1="70" y1="156" x2="112" y2="156" stroke="${B}" stroke-width="2.5" marker-end="url(#a11)"/><text x="116" y="164" font-size="13" font-style="italic">f<tspan font-size="9" dy="3">s</tspan></text>
+<line x1="213" y1="25" x2="160" y2="25" stroke="${B}" stroke-width="2.5" marker-end="url(#a11)"/><text x="160" y="17" font-size="13" font-style="italic">N<tspan font-size="9" dy="3">A</tspan></text>
+<line x1="142" y1="88" x2="142" y2="138" stroke="${B}" stroke-width="2.5" marker-end="url(#a11)"/><text x="148" y="130" font-size="13" font-style="italic">w</text>
+</svg>`,
+q12:`<svg viewBox="0 0 260 190"><defs>${arr('a12',B)}</defs>
+<line x1="200" y1="5" x2="200" y2="160" ${S} stroke-width="3"/><line x1="10" y1="160" x2="230" y2="160" ${S} stroke-width="3"/>
+<line x1="80" y1="160" x2="200" y2="20" stroke="${R}" stroke-width="5"/>
+<circle cx="140" cy="90" r="4" fill="${R}"/><text x="148" y="94" font-size="12">CM</text>
+<line x1="198" y1="20" x2="160" y2="20" stroke="${B}" stroke-width="2.5" marker-end="url(#a12)"/><text x="160" y="12" font-size="13" font-style="italic">N<tspan font-size="9" dy="3">2</tspan></text>
+<line x1="80" y1="158" x2="80" y2="110" stroke="${B}" stroke-width="2.5" marker-end="url(#a12)"/><text x="60" y="112" font-size="13" font-style="italic">N<tspan font-size="9" dy="3">1</tspan></text>
+<line x1="82" y1="150" x2="118" y2="150" stroke="${B}" stroke-width="2.5" marker-end="url(#a12)"/><text x="104" y="142" font-size="13" font-style="italic">f</text>
+<line x1="80" y1="172" x2="200" y2="172" ${S}/><line x1="80" y1="167" x2="80" y2="177" ${S}/><line x1="200" y1="167" x2="200" y2="177" ${S}/><text x="140" y="186" font-size="12" text-anchor="middle">6 m</text>
+<line x1="218" y1="20" x2="218" y2="160" ${S}/><line x1="213" y1="20" x2="223" y2="20" ${S}/><text x="226" y="94" font-size="12">8 m</text>
+</svg>`,
+q18:`<svg viewBox="0 0 270 170"><defs>${arr('a18',R)}</defs>
+<path d="M120 40 H240 V160 H30 V110 H120 Z" fill="${W}" ${S} stroke-width="2"/>
+<rect x="152" y="22" width="24" height="88" fill="${W}"/><line x1="152" y1="22" x2="152" y2="110" ${S} stroke-width="2"/><line x1="176" y1="22" x2="176" y2="110" ${S} stroke-width="2"/>
+<rect x="152" y="22" width="24" height="12" fill="currentColor"/><line x1="164" y1="2" x2="164" y2="20" stroke="${R}" stroke-width="2.5" marker-end="url(#a18)"/><text x="172" y="12" font-size="13" font-style="italic">F</text>
+<circle cx="164" cy="80" r="3" fill="currentColor"/><text x="140" y="84" font-size="13">P</text>
+<circle cx="224" cy="56" r="3" fill="currentColor"/><text x="208" y="60" font-size="13">Q</text>
+<circle cx="190" cy="148" r="3" fill="currentColor"/><text x="198" y="152" font-size="13">R</text>
+<circle cx="50" cy="140" r="3" fill="currentColor"/><text x="58" y="144" font-size="13">S</text>
+</svg>`,
+q19:`<svg viewBox="0 0 330 120"><line x1="5" y1="112" x2="325" y2="112" ${S} stroke-width="2"/>
+${[0,1,2].map(i=>{const x=15+i*105;const lvl=[40,40,40][i];const by=[88,30,60][i];return `<rect x="${x}" y="${lvl}" width="90" height="${112-lvl}" fill="${W}"/><path d="M${x} 12 V112 H${x+90} V12" fill="none" ${S} stroke-width="2"/><rect x="${x+33}" y="${by}" width="24" height="24" fill="${R}" stroke="#7a0b12"/><text x="${x+45}" y="${i==1?106:30}" font-size="11" text-anchor="middle">Cairan ${i+1}</text>`}).join('')}
+</svg>`,
+q21:`<svg viewBox="0 0 320 170"><defs>${arr('a21','currentColor')}</defs>
+<path d="M30 10 V140 H260 V10" fill="none" ${S} stroke-width="2"/>
+<rect x="31" y="58" width="228" height="81" fill="${W}"/>
+<line x1="31" y1="64" x2="259" y2="64" ${S} stroke-dasharray="4 3" opacity=".6"/>
+<rect x="110" y="16" width="70" height="50" rx="4" fill="#a7adb7" stroke="#5c626d"/><text x="145" y="40" font-size="12" text-anchor="middle" style="fill:#1b1e24">drum</text>
+<line x1="275" y1="58" x2="275" y2="64" ${S}/><line x1="268" y1="58" x2="282" y2="58" ${S}/><line x1="268" y1="64" x2="282" y2="64" ${S}/><text x="286" y="64" font-size="12">Δh</text>
+<line x1="60" y1="66" x2="60" y2="138" ${S} marker-end="url(#a21)" marker-start="url(#a21)"/><text x="66" y="106" font-size="12">80 cm</text>
+<text x="145" y="160" font-size="12" text-anchor="middle">Luas dasar kolam = 4 m²</text>
+</svg>`,
+q23:`<svg viewBox="0 0 400 260"><defs>${arr('a23',B)}${arr('a23k','currentColor')}</defs>
+<rect x="20" y="10" width="110" height="80" fill="${W}" ${S} stroke-width="2"/><rect x="20" y="10" width="110" height="10" style="fill:var(--bg)"/><line x1="20" y1="20" x2="130" y2="20" ${S} opacity=".5"/>
+<path d="M67 90 V223 H193 V127 H273 V169 H385" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="miter"/>
+<path d="M67 90 V223 H193 V127 H273 V169 H385" fill="none" stroke="${W}" stroke-width="14" stroke-linejoin="miter"/>
+<line x1="345" y1="169" x2="390" y2="169" stroke="${B}" stroke-width="2.5" marker-end="url(#a23)"/>
+<circle cx="67" cy="115" r="3" fill="currentColor"/><text x="80" y="119" font-size="13">K</text>
+<circle cx="233" cy="127" r="3" fill="currentColor"/><text x="228" y="113" font-size="13">L</text>
+<circle cx="130" cy="223" r="3" fill="currentColor"/><text x="126" y="250" font-size="13">M</text>
+<circle cx="320" cy="169" r="3" fill="currentColor"/><text x="316" y="195" font-size="13">N</text>
+<line x1="150" y1="127" x2="186" y2="127" ${S} stroke-dasharray="3 3"/><line x1="160" y1="129" x2="160" y2="212" ${S} marker-end="url(#a23k)" marker-start="url(#a23k)"/><text x="104" y="176" font-size="12">1,2 m</text><text x="215" y="40" font-size="12">penampang pipa sama</text><text x="215" y="55" font-size="12">besar di semua tempat</text>
+</svg>`,
+q25:`<svg viewBox="0 0 240 270"><path d="M70 22 V200 A40 40 0 0 0 150 200 V22" fill="none" stroke="currentColor" stroke-width="26"/>
+<path d="M70 22 V200 A40 40 0 0 0 150 200 V22" fill="none" style="stroke:var(--bg)" stroke-width="22"/>
+<path d="M70 170 V200 A40 40 0 0 0 150 200 V120" fill="none" stroke="#7fb6e6" stroke-width="22"/>
+<path d="M150 120 V62" fill="none" stroke="#7a5a3a" stroke-width="22"/>
+<rect x="59" y="30" width="22" height="10" fill="currentColor"/><line x1="70" y1="4" x2="70" y2="30" ${S} stroke-width="3"/><text x="10" y="14" font-size="12">piston</text>
+<rect x="137" y="10" width="26" height="14" fill="#555"/><text x="170" y="20" font-size="11">sumbat</text>
+<text x="170" y="40" font-size="11">udara</text><text x="170" y="80" font-size="11">cairan 2</text><text x="170" y="240" font-size="11">cairan 1</text>
+${[[50,'1'],[95,'2'],[145,'3'],[215,'4']].map(([y,n])=>`<line x1="40" y1="${y}" x2="180" y2="${y}" ${S} stroke-dasharray="3 3"/><circle cx="70" cy="${y}" r="2.5" fill="currentColor"/><circle cx="150" cy="${y}" r="2.5" fill="currentColor"/><text x="26" y="${y+4}" font-size="13">${n}</text>`).join('')}
+</svg>`,
+q26:`<svg viewBox="0 0 220 190"><rect x="10" y="10" width="30" height="175" fill="#9dc9a8"/>
+<rect x="40" y="58" width="40" height="22" rx="4" fill="#8fa7b5" stroke="#4a5c66"/>
+<path d="M80 60 H150 Q170 60 170 80 V96 H150 V82 H80 Z" fill="#a9c0cc" stroke="#4a5c66"/>
+<rect x="104" y="40" width="10" height="20" fill="#8fa7b5" stroke="#4a5c66"/><rect x="92" y="34" width="34" height="8" rx="3" fill="#6f8a99"/>
+<path d="M152 96 H168 Q164 130 162 182 H158 Q156 130 152 96Z" fill="#4fb3e8" opacity=".85"/>
+</svg>`,
+q27:`<svg viewBox="0 0 300 150"><defs>${arr('a27','currentColor')}</defs>
+${Array.from({length:14},(_,i)=>`<line x1="${20+i*20}" y1="${6+(i%3)*6}" x2="${16+i*20}" y2="${18+(i%3)*6}" stroke="${B}" opacity=".6"/>`).join('')}
+<ellipse cx="150" cy="40" rx="28" ry="7" fill="none" ${S} marker-end="url(#a27)"/>
+<rect x="40" y="72" width="220" height="7" fill="#9aa0a8" ${S}/>
+<path d="M140 79 L160 79 L172 140 L128 140Z" fill="#a8835a" stroke="#6b4a2b"/>
+<path d="M14 58 L66 58 L60 120 L20 120Z" fill="#efe6dc" ${S}/><path d="M234 58 L286 58 L280 120 L240 120Z" fill="#efe6dc" ${S}/>
+<line x1="150" y1="44" x2="150" y2="72" ${S} stroke-width="2"/>
+</svg>`,
+q28:`<svg viewBox="0 0 260 220"><defs>${arr('a28',R)}</defs>
+<line x1="130" y1="4" x2="130" y2="215" stroke="${R}" stroke-dasharray="5 4"/>
+<circle cx="130" cy="30" r="14" fill="#f1d3b8" ${S}/>
+<path d="M112 48 H148 L144 120 H116Z" fill="#9aa3ad" ${S}/>
+<path d="M114 54 L98 78 L122 88" fill="none" stroke="#f1d3b8" stroke-width="7" stroke-linecap="round"/><path d="M146 54 L162 78 L138 88" fill="none" stroke="#f1d3b8" stroke-width="7" stroke-linecap="round"/>
+<g fill="#333"><rect x="114" y="82" width="14" height="6"/><rect x="110" y="78" width="5" height="14"/><rect x="127" y="78" width="5" height="14"/></g>
+<g fill="#333" transform="translate(4 0)"><rect x="130" y="82" width="14" height="6"/><rect x="126" y="78" width="5" height="14"/><rect x="143" y="78" width="5" height="14"/></g>
+<path d="M114 54 L60 62" fill="none" ${S} stroke-dasharray="4 4" opacity=".6"/><path d="M146 54 L200 62" fill="none" ${S} stroke-dasharray="4 4" opacity=".6"/>
+<g opacity=".55" fill="#333"><rect x="44" y="58" width="16" height="6"/><rect x="200" y="58" width="16" height="6"/></g>
+<rect x="104" y="120" width="52" height="12" rx="4" fill="#555"/>
+<path d="M116 132 L112 170 M144 132 L148 170" ${S} stroke-width="8" stroke-linecap="round" opacity=".8"/>
+<line x1="130" y1="132" x2="130" y2="196" ${S} stroke-width="4"/><path d="M100 200 H160" ${S} stroke-width="4"/>
+<ellipse cx="130" cy="104" rx="40" ry="8" fill="none" stroke="${R}" stroke-width="1.5" marker-end="url(#a28)"/>
+<text x="178" y="112" font-size="14" font-style="italic" style="fill:${R}">ω</text>
+</svg>`,
+q29:`<svg viewBox="0 0 360 200"><defs>${arr('a29',B)}${arr('a29r',R)}</defs>
+${[0,1].map(k=>{const x=k*200;return `<line x1="${x+10}" y1="190" x2="${x+150}" y2="190" ${S} stroke-width="2"/>
+<circle cx="${x+50}" cy="60" r="11" fill="#f1d3b8" ${S}/><path d="M40 74 H62 L60 120 H42Z" transform="translate(${x} 0)" fill="#e58aa0" ${S}/>
+<path d="M${x+56} 86 L${x+92} 96" stroke="#f1d3b8" stroke-width="6" stroke-linecap="round"/>
+<rect x="${x+38}" y="120" width="34" height="8" fill="#3d7f8c"/><line x1="${x+55}" y1="128" x2="${x+55}" y2="180" stroke="#3d7f8c" stroke-width="4"/><path d="M${x+38} 185 H${x+72}" stroke="#3d7f8c" stroke-width="4"/>
+<path d="M${x+60} 120 L${x+90} 124 L${x+92} 160" fill="none" stroke="#7a9cc6" stroke-width="7" stroke-linecap="round"/>
+<line x1="${x+100}" y1="80" x2="${x+100}" y2="112" ${S} stroke-width="2"/><ellipse cx="${x+100}" cy="${k?104:88}" rx="20" ry="5" fill="none" ${S} stroke-width="3"/>`}).join('')}
+<line x1="100" y1="84" x2="100" y2="30" stroke="${B}" stroke-width="2.5" marker-end="url(#a29)"/><text x="106" y="38" font-size="13" font-style="italic">L</text>
+<line x1="300" y1="108" x2="300" y2="150" stroke="${B}" stroke-width="2.5" marker-end="url(#a29)"/><text x="306" y="150" font-size="13" font-style="italic">−L</text>
+<line x1="255" y1="48" x2="255" y2="6" stroke="${B}" stroke-width="2.5" marker-end="url(#a29)"/><text x="262" y="16" font-size="13" font-style="italic">L<tspan font-size="9" dy="3">b</tspan></text>
+<ellipse cx="250" cy="100" rx="24" ry="6" fill="none" stroke="${R}" stroke-width="1.5" marker-end="url(#a29r)"/><text x="214" y="96" font-size="13" font-style="italic" style="fill:${R}">ω<tspan font-size="9" dy="3">b</tspan></text>
+<path d="M160 110 H186" stroke="${B}" stroke-width="5" marker-end="url(#a29)"/>
+</svg>`,
+q30:`<svg viewBox="0 0 280 190"><defs>${arr('a30','currentColor')}</defs>
+<path d="M60 40 L60 160 L220 160Z" fill="#5a3a22"/>
+<circle cx="88" cy="42" r="14" fill="#1f5e3a" ${S}/><text x="88" y="47" font-size="13" text-anchor="middle" font-style="italic" style="fill:#fff">m</text>
+<line x1="40" y1="40" x2="40" y2="160" ${S} marker-end="url(#a30)" marker-start="url(#a30)"/><line x1="34" y1="40" x2="58" y2="40" ${S}/><line x1="34" y1="160" x2="58" y2="160" ${S}/><text x="12" y="104" font-size="13">3 m</text>
+<line x1="60" y1="176" x2="220" y2="176" ${S} marker-end="url(#a30)" marker-start="url(#a30)"/><text x="132" y="172" font-size="13">4 m</text>
+</svg>`
+};
+
+const AR=a=>`<svg viewBox="0 0 46 30"><defs>${arr('o'+a,R)}</defs><line x1="${23-14*Math.cos(a*Math.PI/180)}" y1="${15+11*Math.sin(a*Math.PI/180)}" x2="${23+14*Math.cos(a*Math.PI/180)}" y2="${15-11*Math.sin(a*Math.PI/180)}" stroke="${R}" stroke-width="2.5" marker-end="url(#o${a})"/></svg>`;
+
+const ST={
+6:`<h3>Gunakan untuk soal nomor 6 dan 7</h3><p>Seekor tikus bermassa 0,3 kg berada di atas papan luncur bermassa 2,7 kg. Papan beroda sehingga gesekan dengan lantai dapat diabaikan. Mula-mula tikus dan papan diam. Tiba-tiba tikus berlari ke kanan dengan kecepatan 5 m/s <b>relatif terhadap papan</b>.</p>${F.q6}`,
+12:`<h3>Gunakan untuk soal nomor 12 sampai 14</h3><p>Batang homogen panjang 10 m dan massa 12 kg disandarkan pada dinding licin. Ujung bawah batang berjarak 6 m dari dinding dan ujung atasnya 8 m di atas lantai. Batang setimbang. CM = pusat massa batang, <i>N</i><sub>1</sub> = gaya normal oleh lantai, <i>N</i><sub>2</sub> = gaya normal oleh dinding, <i>f</i> = gaya gesek oleh lantai.</p>${F.q12}`,
+19:`<h3>Gunakan untuk soal nomor 19 dan 20</h3><p>Sebuah benda yang sama dimasukkan ke dalam tiga cairan berbeda. Posisi setimbang benda di masing-masing cairan ditunjukkan gambar.</p>${F.q19}`,
+21:`<h3>Gunakan untuk soal nomor 21 dan 22</h3><p>Sebuah drum bervolume luar 200 L dan bermassa kosong 25 kg diisi sejumlah air, lalu dimasukkan ke kolam berluas dasar 4 m² yang berisi air setinggi 80 cm. Drum terapung dan permukaan air kolam naik sebesar Δ<i>h</i> = 1,0 cm.</p>${F.q21}`,
+23:`<h3>Gunakan untuk soal nomor 23 dan 24</h3><p>Air mengalir tenang dari tandon melalui rangkaian pipa seperti gambar. Luas penampang pipa sama di semua bagian, yaitu 5 cm². Perhatikan titik K, L, M, dan N di dalam pipa. Titik L berada 1,2 m lebih tinggi daripada titik M.</p>${F.q23}`
+};
+
+const C5=['(1) saja','(2) saja','(1) dan (2)','(2) dan (3)','(1), (2), dan (3)'];
+const Q=[
+{t:`Bola bermassa 0,2 kg jatuh vertikal, menumbuk lantai, lalu memantul vertikal ke atas dengan kelajuan yang sama seperti saat menumbuk. Selama bersentuhan 0,04 s, lantai mengerjakan gaya rata-rata 50 N pada bola (gaya berat selama tumbukan diabaikan). Kelajuan bola <b>tepat sebelum</b> menumbuk lantai adalah ….`,o:['2,5 m/s','5 m/s','10 m/s','0,5 m/s','20 m/s']},
+{t:`Sebuah kelereng kecil diam di lantai licin, lalu ditumbuk secara lenting sempurna oleh bola bowling yang jauh lebih berat. Sesaat setelah tumbukan, kelereng bergerak dengan kecepatan 8 m/s. Kecepatan bola bowling <b>sesaat sebelum</b> tumbukan mendekati ….`,o:['2 m/s','4 m/s','8 m/s','12 m/s','16 m/s']},
+{t:`Sebuah bola dilempar miring ke lantai dari arah kanan atas dan terpantul ke kiri atas dengan laju yang sama. Sudut pantul sama dengan sudut datang seperti gambar. Arah gaya rata-rata yang dikerjakan <b>bola pada lantai</b> selama tumbukan adalah ….`,f:F.q3,o:[AR(90),AR(270),AR(135),AR(45),AR(180)],alt:['arah ke atas','arah ke bawah (tegak lurus lantai)','arah ke kiri atas','arah ke kanan atas','arah ke kiri']},
+{t:`Dua benda bertumbukan lalu menempel dan bergerak bersama (tumbukan tidak lenting sama sekali). Besaran yang <b>tidak</b> kekal selama tumbukan adalah ….`,o:['Jumlah vektor momentum kedua benda','Jumlah energi kinetik kedua benda','Massa total kedua benda','Kecepatan pusat massa sistem','Energi total sistem (termasuk kalor dan bunyi)']},
+{t:`Balok P (massa <i>m</i>) dan balok Q (massa 9<i>m</i>) mula-mula diam di permukaan datar yang sangat licin. Keduanya didorong dari garis start yang sama oleh gaya konstan <i>F</i> yang sama besar hingga mencapai garis finish (gambar: pandangan dari atas). Perbandingan kelajuan kedua balok <b>saat mencapai garis finish</b> adalah ….`,f:F.q5,o:['<i>v</i><sub>Q</sub> = 9 <i>v</i><sub>P</sub>','<i>v</i><sub>Q</sub> = 3 <i>v</i><sub>P</sub>','<i>v</i><sub>Q</sub> = <i>v</i><sub>P</sub>','<i>v</i><sub>Q</sub> = ⅓ <i>v</i><sub>P</sub>','<i>v</i><sub>Q</sub> = 1/9 <i>v</i><sub>P</sub>']},
+{t:`Selama tikus berlari, kecepatan <b>papan</b> terhadap lantai adalah ….`,o:['0,5 m/s ke kiri','0,5 m/s ke kanan','0,56 m/s ke kiri','5 m/s ke kiri','0 m/s (papan tetap diam)']},
+{t:`Selama tikus berlari, kecepatan tikus <b>terhadap lantai</b> adalah ….`,o:['5 m/s ke kanan','4,5 m/s ke kanan','5,5 m/s ke kanan','4,5 m/s ke kiri','0,5 m/s ke kanan']},
+{t:`Bola besi pejal M bermassa 2 kg diikat tali sepanjang 1,5 m, lalu dilepas dari ketinggian <i>h</i> di atas titik terendahnya (lihat gambar). Di titik terendah, bola menumbuk balok <i>m</i> yang diam di lantai licin secara lenting sempurna. Tepat setelah tumbukan, bola M berhenti dan balok bergerak 3 m/s ke kanan. Massa balok <i>m</i> dan ketinggian <i>h</i> berturut-turut adalah ….`,f:F.q8,o:['2 kg dan 0,45 m','1 kg dan 0,45 m','2 kg dan 0,90 m','4 kg dan 0,45 m','2 kg dan 0,30 m']},
+{t:`Sebuah roda menggelinding tanpa slip di lintasan mendatar. Titik Q adalah pusat massa roda, P titik teratas, dan R titik yang menyentuh lantai. Jika saat itu titik P bergerak dengan kecepatan 6 m/s terhadap lantai, kecepatan titik Q dan R terhadap lantai adalah ….`,f:F.q9,o:['<i>v</i><sub>Q</sub> = 6 m/s; <i>v</i><sub>R</sub> = 0','<i>v</i><sub>Q</sub> = 3 m/s; <i>v</i><sub>R</sub> = 0','<i>v</i><sub>Q</sub> = 3 m/s; <i>v</i><sub>R</sub> = −3 m/s','<i>v</i><sub>Q</sub> = 6 m/s; <i>v</i><sub>R</sub> = 6 m/s','<i>v</i><sub>Q</sub> = 12 m/s; <i>v</i><sub>R</sub> = 6 m/s']},
+{t:`Sebilah papan diletakkan di atas dua silinder pejal berjari-jari 5 cm. Papan didorong ke kanan sehingga kedua silinder menggelinding tanpa slip, baik terhadap papan maupun terhadap lantai. Jika goresan hitam pada papan telah berpindah 50 cm terhadap lantai, jarak <i>d</i> yang ditempuh masing-masing silinder terhadap lantai adalah ….`,f:F.q10,o:['nol','25 cm','50 cm','100 cm','(50 − 10π) cm']},
+{t:`Gambar menunjukkan semua gaya yang bekerja pada tangga yang bersandar pada dinding licin dalam keadaan setimbang. Jika kaki tangga digeser <b>menjauhi</b> dinding (θ diperkecil) dan tangga masih setimbang, bagaimana besar gaya <i>N</i><sub>B</sub> (gaya normal oleh lantai) dan <i>f</i><sub>s</sub> (gaya gesek statis oleh lantai)?`,f:F.q11,o:['Keduanya bertambah.','<i>N</i><sub>B</sub> tetap, sedangkan <i>f</i><sub>s</sub> bertambah.','<i>N</i><sub>B</sub> bertambah, sedangkan <i>f</i><sub>s</sub> tetap.','Keduanya tetap seperti semula.','<i>N</i><sub>B</sub> berkurang, sedangkan <i>f</i><sub>s</sub> bertambah.']},
+{t:`Terhadap sumbu rotasi yang melalui ujung bawah batang, besar torka oleh <b>gaya berat</b> batang adalah … N·m.`,o:['240','360','480','600','720']},
+{t:`Terhadap sumbu rotasi yang melalui <b>pusat massa</b> batang (CM), besar torka oleh gaya <i>N</i><sub>2</sub> adalah … N·m.`,o:['90','135','180','270','360']},
+{t:`Koefisien gesek statis <b>minimum</b> antara lantai dan batang agar batang tetap setimbang (tidak tergelincir) adalah ….`,o:['0,375','0,450','0,600','0,750','0,800']},
+{t:`Sebuah balok kayu terapung di dalam gelas ukur berisi air; permukaan air menunjuk skala 1.200 cc. Sebuah koin logam bervolume 100 cc diletakkan di atas balok dan balok tetap terapung. Ternyata permukaan air naik ke skala 1.450 cc. Massa koin tersebut adalah ….`,o:['100 g','150 g','250 g','350 g','tidak dapat ditentukan tanpa ukuran balok']},
+{t:`Di dalam gelas ukur berisi air, sebuah koin bermassa 250 g diletakkan di atas potongan kayu yang terapung; permukaan air menunjuk skala 800 cc. Setelah koin dijatuhkan ke dalam air hingga tenggelam, permukaan air turun ke skala 680 cc. Volume koin tersebut adalah ….`,o:['120 cc','130 cc','250 cc','370 cc','680 cc']},
+{t:`Akuarium berbentuk balok diisi air setinggi 15 cm; saat itu salah satu dinding tegaknya menerima gaya dorong air sebesar 20 N. Agar gaya dorong air pada dinding tersebut menjadi 80 N, ketinggian air harus dijadikan ….`,o:['22,5 cm','30 cm','45 cm','60 cm','120 cm']},
+{t:`Sebuah bejana tertutup berisi penuh air. Di dalamnya terdapat silinder kecil yang bagian atasnya ditutup piston (luas 2 cm²) dan ujung bawahnya terbuka. Jika piston ditekan ke bawah dengan gaya 10 N dan air dianggap tak termampatkan, pertambahan tekanan di titik S adalah ….`,f:F.q18,o:['5 × 10³ Pa','5 × 10⁴ Pa','2 × 10⁴ Pa','2 × 10⁵ Pa','lebih kecil daripada di titik P karena S lebih jauh dari piston']},
+{t:`Pada cairan manakah gaya apung yang bekerja pada benda <b>lebih kecil</b> daripada berat benda?`,o:['Cairan 1 saja','Cairan 2 saja','Cairan 3 saja','Cairan 1 dan 3','Cairan 1, 2, dan 3']},
+{t:`Jika massa jenis benda ρ<sub>b</sub>, hubungan massa jenis yang benar adalah ….`,o:['ρ<sub>1</sub> &lt; ρ<sub>b</sub> = ρ<sub>3</sub> &lt; ρ<sub>2</sub>','ρ<sub>2</sub> &lt; ρ<sub>b</sub> = ρ<sub>3</sub> &lt; ρ<sub>1</sub>','ρ<sub>1</sub> = ρ<sub>b</sub> &lt; ρ<sub>3</sub> &lt; ρ<sub>2</sub>','ρ<sub>b</sub> &lt; ρ<sub>1</sub> &lt; ρ<sub>3</sub> &lt; ρ<sub>2</sub>','ρ<sub>3</sub> &lt; ρ<sub>b</sub> &lt; ρ<sub>1</sub> = ρ<sub>2</sub>']},
+{t:`Volume air yang diisikan ke dalam drum adalah ….`,o:['5 L','15 L','25 L','40 L','200 L']},
+{t:`Gaya <b>minimum</b> yang harus diberikan untuk menekan drum ke bawah hingga tepat seluruhnya tercelup air adalah … newton.`,o:['400','1.600','1.850','2.000','2.400']},
+{t:`Selisih tekanan air antara titik M dan L (<i>P</i><sub>M</sub> − <i>P</i><sub>L</sub>) adalah ….`,o:['0 Pa, karena kelajuannya sama','1.200 Pa','6.000 Pa','12.000 Pa','24.000 Pa']},
+{t:`Jika debit air yang mengalir 2 L/s, kelajuan aliran air di titik N adalah ….`,o:['0,4 m/s','2,5 m/s','4 m/s','10 m/s','lebih besar daripada di titik K karena N lebih rendah']},
+{t:`Sebuah pipa U diisi dua macam cairan. Mulut pipa kanan disumbat, lalu udara di pipa kiri ditekan dengan piston hingga cairan dan udara membentuk susunan seperti gambar, kemudian piston ditahan diam. Garis mendatar 1 sampai 4 masing-masing menghubungkan satu titik di pipa kiri dan satu titik di pipa kanan. Garis yang menghubungkan dua titik dengan tekanan di pipa <b>kiri lebih besar</b> daripada di pipa kanan adalah ….`,f:F.q25,o:['garis 1 saja','garis 1 dan 2','garis 1, 2, dan 3','garis 4 saja','garis 1, 2, 3, dan 4']},
+{t:`Saat keran dibuka sedikit, aliran air di bawah keran makin ke bawah makin kecil penampangnya. Pernyataan yang benar terkait aliran tersebut adalah ….<ol class="st"><li>Luas penampang aliran berbanding terbalik dengan kelajuan alirannya.</li><li>Makin ke bawah, energi kinetik air per satuan volume makin besar.</li><li>Kelajuan air bertambah karena tekanan statis air makin besar ke bawah.</li></ol>`,f:F.q26,o:['(1) saja','(3) saja','(1) dan (2)','(2) dan (3)','(1), (2), dan (3)']},
+{t:`Dua ember berisi penuh air dihubungkan batang kayu homogen dan berputar pada bidang horizontal terhadap poros licin dengan kecepatan sudut tertentu. Kemudian dasar kedua ember bocor sehingga air menetes keluar (tetesan lepas dengan kecepatan yang sama dengan ember saat itu). Selama air menetes, pernyataan yang benar adalah ….<ol class="st"><li>Kecepatan sudut sistem tetap.</li><li>Momen inersia sistem berkurang.</li><li>Momentum sudut sistem (batang + ember + sisa air) tetap.</li></ol>`,f:F.q27,o:['(1) dan (2)','(2) dan (3)','(1) dan (3)','(2) saja','(1), (2), dan (3)']},
+{t:`Seseorang memegang barbel sambil duduk di kursi yang dapat berputar bebas. Mula-mula tangannya terentang; momen inersia sistem 6 kg·m² dan kecepatan sudutnya 2 rad/s. Kemudian ia mendekapkan kedua tangannya sehingga momen inersia sistem menjadi 2 kg·m². Pernyataan yang benar adalah ….<ol class="st"><li>Kecepatan sudut akhir sistem 6 rad/s.</li><li>Energi kinetik rotasi sistem tidak berubah.</li><li>Momentum sudut sistem tetap 12 kg·m²/s.</li></ol>`,f:F.q28,o:['(1) saja','(2) saja','(1) dan (2)','(1) dan (3)','(1), (2), dan (3)']},
+{t:`Seseorang duduk diam di kursi putar sambil memegang roda yang berputar dengan momentum sudut <i>L</i> = 6 kg·m²/s arah ke atas (gambar kiri). Momen inersia orang beserta kursi terhadap sumbu putar 4 kg·m². Ketika roda dibalik, orang beserta kursinya ikut berputar (gambar kanan). Pernyataan yang benar adalah ….<ol class="st"><li>Kecepatan sudut orang beserta kursi setelah roda dibalik 3 rad/s.</li><li>Orang beserta kursi berputar berlawanan arah dengan putaran roda <b>sebelum</b> dibalik.</li><li>Jika roda dikembalikan ke posisi semula, orang beserta kursi kembali diam.</li></ol>`,f:F.q29,o:['(1) saja','(3) saja','(2) dan (3)','(1) dan (3)','(1), (2), dan (3)']},
+{t:`Silinder pejal bermassa 3 kg dilepas dari keadaan diam di puncak bidang miring seperti gambar, lalu menggelinding tanpa slip hingga dasar bidang. Pernyataan yang benar mengenai keadaan silinder <b>saat tiba di dasar</b> bidang adalah ….<ol class="st"><li>Kelajuan pusat massanya 2√10 m/s.</li><li>Energi kinetik rotasinya sepertiga dari energi kinetik totalnya.</li><li>Kelajuannya sama dengan jika silinder meluncur tanpa gesekan pada bidang licin.</li></ol>`,f:F.q30,o:['(1) dan (2)','(2) saja','(1) dan (3)','(2) dan (3)','(1), (2), dan (3)']}
+];
+
+const L='ABCDE';let ans={};
+try{['fisdas1-latihan','fisdas1-nm','fisdas1-nim'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+const save=()=>{};
+
+const main=document.getElementById('main');
+main.innerHTML=Q.map((q,i)=>{const n=i+1;
+ const head=n===1?`<h2 class="part">Bagian 1</h2><p class="partnote">Pilih satu jawaban yang paling tepat.</p>`:n===25?`<h2 class="part">Bagian 2</h2><p class="partnote">Pilih pilihan yang memuat nomor garis/pernyataan yang benar.</p>`:'';
+ return head+(ST[n]?`<div class="stim">${ST[n]}</div>`:'')+`<section class="q" id="s${n}"><div class="qh"><div class="num">${n}.</div><div class="qt"><p>${q.t}</p>${q.f?`<div class="fig">${q.f}</div>`:''}</div></div>
+ <div class="opts" role="radiogroup" aria-label="Pilihan soal ${n}">${q.o.map((o,j)=>`<button type="button" class="opt" role="radio" aria-checked="false" data-q="${n}" data-o="${j}"><span class="l">${L[j]}</span><span>${o}</span></button>`).join('')}</div></section>`}).join('');
+
+const nav=document.getElementById('nav');
+nav.innerHTML=Q.map((_,i)=>`<a href="#s${i+1}" data-n="${i+1}">${i+1}</a>`).join('');
+
+const render=()=>{
+ document.querySelectorAll('.opt').forEach(b=>{const on=ans[b.dataset.q]===+b.dataset.o;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('done',ans[a.dataset.n]!==undefined));
+ const c=Object.keys(ans).length;document.getElementById('cnt').textContent=c;document.getElementById('mt').style.width=(c/30*100)+'%';
+};
+main.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.dataset.q,o=+b.dataset.o;
+ if(ans[q]===o)delete ans[q];else ans[q]=o;save();render();});
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById('s'+a.dataset.n).scrollIntoView({behavior:'smooth',block:'start'});});
+const rb=document.getElementById('reset');let armed=false;
+rb.addEventListener('click',()=>{if(!armed){armed=true;rb.textContent='Yakin? Ketuk lagi';setTimeout(()=>{armed=false;rb.textContent='Hapus semua jawaban'},3000);return}
+ ans={};save();render();armed=false;rb.textContent='Hapus semua jawaban';});
+
+/* identitas */
+['nm','nim'].forEach(id=>{document.getElementById(id).value=''});
+window.addEventListener('pageshow',e=>{if(e.persisted){ans={};['nm','nim'].forEach(id=>{document.getElementById(id).value=''});render()}});
+
+/* .docx */
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.v?`<w:vertAlign w:val="${o.v}"/>`:''}<w:sz w:val="${o.sz||24}"/></w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
+const runsFromHtml=html=>{const d=document.createElement('div');d.innerHTML=html;let out='';
+ const walk=(n,o)=>{n.childNodes.forEach(c=>{if(c.nodeType===3){if(c.textContent)out+=run(c.textContent,o)}else if(c.nodeType===1){const t=c.tagName;
+  if(t==='svg'||t==='OL')return;const no={...o};if(t==='I'||t==='EM')no.i=1;if(t==='B'||t==='STRONG')no.b=1;if(t==='SUB')no.v='subscript';if(t==='SUP')no.v='superscript';walk(c,no)}})};
+ walk(d,{});return out};
+const para=(r,o={})=>`<w:p><w:pPr>${o.tab?'<w:tabs><w:tab w:val="left" w:pos="1800"/></w:tabs>':''}${o.c?'<w:jc w:val="center"/>':''}<w:spacing w:after="${o.after??80}"/></w:pPr>${r}</w:p>`;
+const cell=(r,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.sh?'<w:shd w:val="clear" w:color="auto" w:fill="DCE6F2"/>':''}<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:spacing w:after="0"/>${o.c?'<w:jc w:val="center"/>':''}</w:pPr>${r}</w:p></w:tc>`;
+const buildDoc=()=>{
+ const nm=document.getElementById('nm').value.trim(),nim=document.getElementById('nim').value.trim();
+ const now=new Date();const tgl=now.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ const cw=[900,1300,7160];
+ let rows=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${cell(run('No.',{b:1}),cw[0],{sh:1,c:1})}${cell(run('Jawaban',{b:1}),cw[1],{sh:1,c:1})}${cell(run('Isi pilihan',{b:1}),cw[2],{sh:1})}</w:tr>`;
+ Q.forEach((q,i)=>{const n=i+1,a=ans[n];const has=a!==undefined;
+  const isi=has?(q.alt?run(q.alt[a]):runsFromHtml(q.o[a])):run('(belum dijawab)',{i:1});
+  rows+=`<w:tr>${cell(run(String(n)),cw[0],{c:1})}${cell(run(has?L[a]:'–',{b:1}),cw[1],{c:1})}${cell(isi,cw[2])}</w:tr>`});
+ const bd=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="808080"/>`).join('');
+ const body=para(run('LEMBAR JAWABAN',{b:1,sz:28}),{c:1,after:0})+para(run('Latihan Soal Fisika Dasar I',{b:1,sz:26}),{c:1,after:240})
+  +para(run('Nama\t: ')+run(nm||'..............................'),{tab:1})+para(run('NIM / Kelas\t: ')+run(nim||'..............................'),{tab:1})
+  +para(run('Tanggal\t: '+tgl),{tab:1})+para(run(`Terjawab\t: ${Object.keys(ans).length} dari 30 soal`),{tab:1,after:200})
+  +`<w:tbl><w:tblPr><w:tblW w:w="9360" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cw.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows}</w:tbl>`;
+ const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1270" w:right="1270" w:bottom="1270" w:left="1270" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const z=new JSZip();
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file('word/document.xml',docXml);
+ const fn='Jawaban Latihan Fisika Dasar I'+(nm?' - '+nm.replace(/[\\/:*?"<>|]/g,'').slice(0,60):'')+'.docx';
+ return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}).then(blob=>({blob,fn}));
+};
+window.__buildDoc=buildDoc;
+const dl=document.getElementById('dl'),msg=document.getElementById('msg');
+const say=t=>{msg.textContent=t;if(t)setTimeout(()=>{if(msg.textContent===t)msg.textContent=''},6000)};
+let dls=null;
+const local=(blob,fn)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+if(window.JSZip)dl.hidden=false;
+if(window.claude&&claude.use){claude.use('downloads').then(d=>{dls=d}).catch(()=>{})}
+dl.addEventListener('click',async()=>{if(!window.JSZip){say('Komponen unduhan belum termuat. Periksa koneksi internet lalu muat ulang halaman.');return}dl.disabled=true;
+ try{const {blob,fn}=await buildDoc();if(dls)await dls.save({filename:fn,data:blob});else local(blob,fn);say('File jawaban sudah diunduh.')}
+ catch(e){const c=e&&e.code;
+  if(c==='declined')say('Unduhan dibatalkan.');
+  else if(c==='rate_limited')say('Tunggu sebentar, lalu coba lagi.');
+  else if(c==='host_unavailable')say('Aplikasi ini belum bisa menyimpan file. Buka halaman ini di browser atau komputer untuk mengunduh.');
+  else say('Unduhan tidak tersedia di tampilan ini.')}
+ finally{dl.disabled=false}});
+render();
+}
+</script>
+</body>
+</html>
